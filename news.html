@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIVICMETER - News</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+.news-box {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-top: 20px;
+}
+.filter-buttons {
+    background-color: #e9ecef;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.filter-buttons button {
+    margin: 0 10px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: #ccc;
+    cursor: pointer;
+    font-weight: 600;
+}
+.filter-buttons button.active {
+    background-color: #007BFF;
+    color: #fff;
+}
+.article-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.article-content img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+.merz-bio {
+  margin-top: 25px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+.merz-bio h3 {
+  margin-bottom: 10px;
+}
+.merz-news-links {
+  margin-top: 20px;
+}
+.merz-news-links ul {
+  list-style: none;
+  padding-left: 0;
+}
+.merz-news-links li {
+  margin-bottom: 8px;
+}
+.merz-news-links a {
+  color: #007BFF;
+  text-decoration: none;
+}
+.merz-news-links a:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+<body style="background-color: #f5f5f5;">
+
+<header>
+    <div class="logo">CIVICMETER</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="news.html" class="active">News</a>
+        <a href="polls.html">Polls</a>
+        <a href="about.html">About</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
+
+<main>
+<img src="Images/Globe.png" alt="Global map banner" style="width:100%; max-height:180px; object-fit:cover; border-radius:8px; margin-bottom:20px;">
+<h1 style="text-align:center; margin-top:10px;">World Political News</h1>
+
+<!-- REGION BUTTONS -->
+<div class="filter-buttons">
+    <button class="region-btn active" data-region="europe">Europe</button>
+    <button class="region-btn" data-region="asia">Asia</button>
+    <button class="region-btn" data-region="americas">Americas</button>
+</div>
+
+<!-- EUROPE NEWS -->
+<div class="news-section" id="europe" style="display:block;">
+    <div class="news-box">
+        <h2>🇩🇪 Germany</h2>
+        <div class="article-content">
+            <!-- Left Column -->
+            <div style="flex:1; min-width:300px;">
+                <p><strong>Election Forecast:</strong> Friedrich Merz’s coalition is expected to lose ground in Sunday’s key North Rhine-Westphalia state election.</p>
+                <p><strong>Our Voice:</strong> Sites like Politol show how German AfD has gained a consistent following and Merz’s uncertain political identity is alienating both the German left and right.</p>
+
+                <!-- Merz Image -->
+                <img src="Images/Mertz.jpg" alt="Photo of Friedrich Merz">
+
+                <!-- Bio -->
+                <div class="merz-bio">
+                    <h3>About Friedrich Merz</h3>
+                    <p>Friedrich Merz (born Nov 11, 1955) is a German politician, lawyer, and leader of the Christian Democratic Union (CDU). He has served in the European Parliament, worked in the private sector, and returned to national politics. He became Chancellor in May 2025.</p>
+                    <p><a href="https://www.britannica.com/biography/Friedrich-Merz" target="_blank">Read full biography</a></p>
+                </div>
+
+                <!-- Related News -->
+                <div class="merz-news-links">
+                    <h3>Related News</h3>
+                    <ul>
+                        <li><a href="https://www.reuters.com/world/europe/six-months-office-germanys-merz-faces-plunge-popularity-2025-11-11/" target="_blank">Six-month low for Merz’s popularity — Reuters</a></li>
+                        <li><a href="https://apnews.com/article/a850d1a31ce4f2f4bd9d4c7d447d5591" target="_blank">Merz rejects working with far-right AfD — AP News</a></li>
+                        <li><a href="https://www.lemonde.fr/en/international/article/2025/05/06/germany-s-friedrich-merz-is-embracing-pragmatism_6740961_4.html" target="_blank">Merz embraces pragmatic governing approach — Le Monde</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column: Chart -->
+            <div style="flex:1; min-width:300px; max-width:400px;">
+                <canvas id="germanyChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ASIA NEWS -->
+<div class="news-section" id="asia" style="display:none;">
+    <div class="news-box">
+        <h2>🇲🇾 Malaysia</h2>
+        <div class="article-content" style="display:flex; gap:20px; flex-wrap:wrap;">
+            
+            <!-- TEXT COLUMN -->
+            <div style="flex:1; min-width:280px;">
+                <p><strong>Sabah State Election Shock:</strong> Malaysian Prime Minister Anwar Ibrahim suffered a political setback as allied parties lost ground in the 2025 Sabah state polls.</p>
+
+                <p><strong>Our Voice:</strong> The results highlight voter frustration with federal coalition partners and growing support for Sabah-based parties like GRS, signaling potential challenges for Anwar ahead of national elections.</p>
+
+                <h3>What Happened?</h3>
+                <ul>
+                    <li>GRS won a majority of the contested seats.</li>
+                    <li>PH underperformed, winning just 1 of its 20 contested seats.</li>
+                    <li>Analysts view this as a regional backlash against federal governance.</li>
+                </ul>
+
+                <p><a href="https://www.reuters.com/world/asia-pacific/malaysia-pm-faces-electoral-setback-allies-fall-sabah-state-polls-2025-11-30/" target="_blank">Read full Reuters report</a></p>
+            </div>
+
+            <!-- IMAGE + CHART COLUMN -->
+            <div style="flex:1; min-width:260px; max-width:320px; display:flex; flex-direction:column; align-items:center; gap:15px;">
+                <img src="Images/Malaysia.jpg" alt="Malaysia Parliament or campaign scene" style="width:80%; border-radius:8px;"> 
+
+                <h3 style="font-size:1rem; text-align:center; margin-bottom:4px;">Malaysia Parliament Seat Distribution</h3>
+                <canvas id="malaysiaParliamentChart" width="180" height="180"></canvas>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- AMERICAS (MEXICO) -->
+<div class="news-section" id="americas" style="display:none;">
+    <div class="news-box">
+        <h2>🇲🇽 Mexico</h2>
+        <div class="article-content" style="display:flex; gap:20px; flex-wrap:wrap;">
+            <!-- TEXT COLUMN -->
+            <div style="flex:1; min-width:280px;">
+                <p><strong>Mexico Political Outlook:</strong> As Mexico adjusts to new leadership, major parties are positioning themselves for influence in the next election cycle. Public opinion is shaped by security concerns, energy policy, and inflation.</p>
+
+                <p><strong>Our Voice:</strong> With MORENA still dominant nationally, opposition parties like PAN and PRI are attempting to rebuild credibility, while Movimiento Ciudadano (MC) steadily grows among younger and urban voters.</p>
+
+                <h3>Key Parties</h3>
+                <ul>
+                    <li><strong>MORENA</strong> – Governing left-wing party.</li>
+                    <li><strong>PAN</strong> – Center-right opposition emphasizing economic liberalization.</li>
+                    <li><strong>PRI</strong> – Historic centrist party seeking to regain relevance.</li>
+                    <li><strong>MC</strong> – Rising centrist/liberal party popular with younger voters.</li>
+                    <img src="Images/Mexico.jpg" alt="Mexico political scene" style="width:85%; border-radius:8px; margin-bottom:10px;">
+                </ul>
+
+                <h3>Related News</h3>
+                <ul>
+                    <li><a href="https://www.reuters.com/world/americas/" target="_blank">Reuters – Mexico/Americas Headlines</a></li>
+                    <li><a href="https://apnews.com/hub/mexico" target="_blank">AP News – Mexico Coverage</a></li>
+                    <li><a href="https://www.bbc.com/news/world-latin-america-18077370" target="_blank">BBC – Mexico & Latin America</a></li>
+                </ul>
+            </div>
+            <!-- CHART COLUMN -->
+            <div style="flex:1; min-width:260px; max-width:350px;">
+                <h3 style="font-size:1rem; text-align:center; margin-bottom:8px;">Mexico Party Popularity (%)</h3>
+                <canvas id="mexicoChart" width="300" height="240"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+</main>
+
+<footer>
+    <p>Links Of The Day: <span style="color: blue;">1</span></p>
+    <p>Displaying Links To All Images Used</p>
+    <p>Contact Info: NSEMKO@EMAIL.SC.EDU</p>
+</footer>
+
+<script>
+    // Region filter buttons
+    const buttons = document.querySelectorAll('.region-btn');
+    const sections = document.querySelectorAll('.news-section');
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const region = btn.getAttribute('data-region');
+            sections.forEach(sec => sec.style.display='none');
+            const target = document.getElementById(region);
+            if (target) target.style.display = 'block';
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+
+    // Germany Chart
+    const ctxG = document.getElementById('germanyChart')?.getContext('2d');
+    if (ctxG) {
+        new Chart(ctxG, {
+            type: 'bar',
+            data: {
+                labels: ['Union', 'AfD', 'SPD', 'Grüne', 'Linke', 'BSW', 'FDP', 'Others'],
+                datasets: [{
+                    label: 'Popularity (%)',
+                    data: [25.6, 25.6, 14.4, 11.6, 10.7, 3.6, 3.2, 5.3],
+                    backgroundColor: ['#000000','#009EE0','#FF0000','#32CD32','#800080','#FF69B4','#FFD700','#808080']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false }, title: { display: true, text: 'German Party Popularity (%)' } },
+                scales: { y: { beginAtZero:true, max:30, title: { display: true, text: 'Percentage (%)' } } }
+            }
+        });
+    }
+
+    // Malaysia Parliament Pie Chart
+    const ctxP = document.getElementById('malaysiaParliamentChart')?.getContext('2d');
+    if (ctxP) {
+        new Chart(ctxP, {
+            type: 'pie',
+            data: {
+                labels: ['Dewan Rakyat (222 seats)', 'Dewan Negara (70 seats)'],
+                datasets: [{ data: [222,70], backgroundColor: ['#3498db','#95a5a6'] }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' }, title: { display: false } }
+            }
+        });
+    }
+
+    // Mexico Party Popularity Chart
+    const ctxMX = document.getElementById('mexicoChart')?.getContext('2d');
+    if (ctxMX) {
+        new Chart(ctxMX, {
+            type: 'bar',
+            data: {
+                labels: ['MORENA', 'PAN', 'PRI', 'MC', 'Others'],
+                datasets: [{
+                    label: 'Popularity (%)',
+                    data: [45, 20, 12, 15, 8],
+                    backgroundColor: ['#800000','#1E90FF','#B22222','#FF8C00','#808080']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display:false }, title:{ display:true, text:'Mexico Party Popularity (%)'} },
+                scales:{ y:{ beginAtZero:true, max:50 }}
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

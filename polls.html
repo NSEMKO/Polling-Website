@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIVICMETER - Polls</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+.page-banner { width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:20px; }
+.section-title { text-align:center; font-size:2rem; margin:20px 0; }
+.filter-buttons { text-align:center; margin-bottom:25px; }
+.filter-buttons button { margin:0 8px; padding:8px 14px; border:none; border-radius:6px; background:#ccc; cursor:pointer; font-weight:bold; }
+.filter-buttons button.active { background:#007BFF; color:#fff; }
+.poll-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; }
+.poll-card { background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+.poll-card h3 { margin-bottom:10px; }
+</style>
+</head>
+<body style="background:#f5f5f5;">
+
+<header>
+    <div class="logo">CIVICMETER</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="news.html">News</a>
+        <a href="polls.html" class="active">Polls</a>
+        <a href="about.html">About</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
+
+<main style="padding:20px; max-width:1100px; margin:auto;">
+
+<img src="Images/Polling.jpg" class="page-banner" alt="Polling banner">
+<h1 class="section-title">National & State Polling Dashboard</h1>
+
+<!-- FILTER BUTTONS -->
+<div class="filter-buttons">
+    <button class="poll-btn active" data-group="national">National</button>
+    <button class="poll-btn" data-group="state">State</button>
+    <button class="poll-btn" data-group="issues">Issues</button>
+</div>
+
+<!-- NATIONAL POLLS -->
+<div class="poll-section" id="national" style="display:block;">
+    <div class="poll-grid">
+
+        <div class="poll-card">
+            <h3>Presidential Approval</h3>
+            <canvas id="approvalChart"></canvas>
+            <p><strong>RCP Average:</strong> <span style="background:#dc3545;color:white;padding:4px 10px;border-radius:6px;font-weight:700;">-15.8</span></p>
+            
+        </div>
+
+        <div class="poll-card">
+            <h3>National Head-to-Head</h3>
+            <canvas id="headToHeadChart"></canvas>
+            <p><strong>RCP Average:</strong> <span style="background:#28a745;color:white;padding:4px 10px;border-radius:6px;font-weight:700;">+2.0</span></p>
+            
+        </div>
+
+    </div>
+</div>
+
+<!-- STATE POLLS -->
+<div class="poll-section" id="state" style="display:none;">
+    <div class="poll-grid">
+        <div class="poll-card">
+            <h3>NYC Mayor Race</h3>
+            <canvas id="nycChart"></canvas>
+            <p><strong>RCP Average:</strong> <span style="background:#28a745;color:white;padding:4px 10px;border-radius:6px;font-weight:700;">+2.6</span></p>
+            
+        </div>
+        <div class="poll-card">
+            <h3>Virginia Governor Race</h3>
+            <canvas id="vaChart"></canvas>
+            <p><strong>RCP Average:</strong> <span style="background:#28a745;color:white;padding:4px 10px;border-radius:6px;font-weight:700;">+6.2</span></p>
+            
+        </div>
+    </div>
+</div>
+
+<!-- ISSUE POLLS -->
+<div class="poll-section" id="issues" style="display:none;">
+    <div class="poll-grid">
+        <div class="poll-card">
+            <h3>Direction of the Country</h3>
+            <canvas id="directionChart"></canvas>
+            <p><strong>RCP Average:</strong> <span style="background:#dc3545;color:white;padding:4px 10px;border-radius:6px;font-weight:700;">-15.7</span></p>
+            
+        </div>
+        <div class="poll-card">
+            <h3>Top Voter Concerns</h3>
+            <canvas id="concernsChart"></canvas>
+        </div>
+    </div>
+</div>
+
+
+<!-- Additional Poll Boxes -->
+<div class="poll-card" style="margin-top:20px; background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+<h3>2026 Senate Forecast</h3>
+<img src="Images/Senate.jfif" alt="Senate Forecast Placeholder" style="width:45%; border-radius:8px; margin-bottom:10px;">
+<p><strong>RCP Average:</strong> <span style="background:#007bff;color:white;padding:4px 10px;border-radius:6px;font-weight:700;">N/A</span></p>
+<p>The 2026 Senate map features several competitive races in states like Arizona, Nevada, and Wisconsin. More detailed polling will be added soon.</p>
+<p><strong>Links:</strong> <a href="https://www.realclearpolitics.com/epolls/latest_polls/senate/" target="_blank">Latest Senate Polls</a></p>
+</div>
+
+<div class="poll-card" style="margin-top:20px; background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+<h3>Presidential Swing States</h3>
+<img src="Images/Swing.jpg" alt="Swing States Placeholder" style="width:45%; border-radius:8px; margin-bottom:10px;">
+<p><strong>RCP Average:</strong> <span style="background:#007bff;color:white;padding:4px 10px;border-radius:6px;font-weight:700;">N/A</span></p>
+<p>Key battlegrounds like Pennsylvania, Michigan, Georgia, and Arizona continue to define the race. Swing-state polling will be updated as new data is released.</p>
+<p><strong>Links:</strong> <a href="https://www.realclearpolitics.com/epolls/latest_polls/president/" target="_blank">Swing State Polling</a></p>
+</div>
+
+
+
+<!-- Latest Polls Ticker -->
+<div style="background:#003366; color:white; padding:12px; margin:20px 0; border-radius:6px; overflow:hidden; white-space:nowrap;">
+  <div style="display:inline-block; animation: ticker 18s linear infinite; font-weight:bold;">
+    🔴 Trump Approval: 42% &nbsp;&nbsp;|&nbsp;&nbsp; 🟢 NYC Mayor: Mandani +2.6 &nbsp;&nbsp;|&nbsp;&nbsp; 🟢 VA Gov: Spanberger +6.2 &nbsp;&nbsp;|&nbsp;&nbsp; 🔴 Direction of Country: -15.7
+  </div>
+</div>
+<style>
+@keyframes ticker { 0%{transform:translateX(100%);} 100%{transform:translateX(-100%);} }
+.poll-card { transition:transform .25s, box-shadow .25s; }
+.poll-card:hover { transform:translateY(-6px); box-shadow:0 6px 14px rgba(0,0,0,0.18); }
+</style>
+
+<!-- Polling Table -->
+<h2 style="margin-top:30px; text-align:center;">Polling Summary Table</h2>
+<table style="width:100%; border-collapse:collapse; margin:20px 0; background:white; border-radius:8px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+  <tr style="background:#007BFF; color:white;">
+    <th style="padding:10px;">Race</th>
+    <th>RCP Average</th>
+    <th>Latest Poll Link</th>
+  </tr>
+  <tr>
+    <td style="padding:10px;">Presidential Approval</td>
+    <td>-15.8</td>
+    <td><a href="https://www.realclearpolitics.com/epolls/other/president_trump_job_approval-6179.html" target="_blank">View</a></td>
+  </tr>
+  <tr>
+    <td style="padding:10px;">NYC Mayor</td>
+    <td>+2.6</td>
+    <td><a href="https://www.realclearpolitics.com/epolls/latest_polls/elections/" target="_blank">View</a></td>
+  </tr>
+  <tr>
+    <td style="padding:10px;">VA Governor</td>
+    <td>+6.2</td>
+    <td><a href="https://www.realclearpolitics.com/epolls/latest_polls/governor/" target="_blank">View</a></td>
+  </tr>
+  <tr>
+    <td style="padding:10px;">Direction of Country</td>
+    <td>-15.7</td>
+    <td><a href="https://www.realclearpolitics.com/epolls/other/direction_of_country-902.html" target="_blank">View</a></td>
+  </tr>
+</table>
+
+</main>
+
+<footer>
+    <p>Poll Data Updated Regularly</p>
+</footer>
+
+<script>
+// Poll switching
+const pollBtns = document.querySelectorAll('.poll-btn');
+const pollSecs = document.querySelectorAll('.poll-section');
+
+pollBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const g = btn.dataset.group;
+        pollSecs.forEach(sec => sec.style.display='none');
+        document.getElementById(g).style.display='block';
+        pollBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    });
+});
+
+// Charts
+new Chart(document.getElementById('approvalChart'), {
+    type:'line',
+    data:{ labels:['Jan','Feb','Mar','Apr'], datasets:[{ label:'Approval %', data:[42,41,43,44], borderColor:'#007BFF' }] },
+    options:{ responsive:true }
+});
+
+new Chart(document.getElementById('headToHeadChart'), {
+    type:'bar',
+    data:{ labels:['Candidate A','Candidate B'], datasets:[{ label:'Support %', data:[48,46], backgroundColor:['#007BFF','#FF0000'] }] },
+    options:{ responsive:true }
+});
+
+new Chart(document.getElementById('nycChart'), {
+    type:'bar', data:{ labels:['Mandani','Opponent'], datasets:[{ data:[52,49], backgroundColor:['#007BFF','#999'] }] }, options:{responsive:true}
+});
+new Chart(document.getElementById('vaChart'), {
+    type:'bar', data:{ labels:['Spanberger','Opponent'], datasets:[{ data:[56,50], backgroundColor:['#007BFF','#999'] }] }, options:{responsive:true}
+});
+
+new Chart(document.getElementById('directionChart'), {
+    type:'pie', data:{ labels:['Right Track','Wrong Track'], datasets:[{ data:[24,64], backgroundColor:['#28a745','#dc3545'] }] }, options:{responsive:true}
+});
+new Chart(document.getElementById('concernsChart'), {
+    type:'bar', data:{ labels:['Economy','Immigration','Healthcare','Crime'], datasets:[{ data:[45,33,28,25], backgroundColor:'#007BFF' }] }, options:{responsive:true}
+});
+</script>
+
+</body>
+</html>
